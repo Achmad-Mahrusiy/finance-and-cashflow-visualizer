@@ -1,0 +1,16 @@
+# Simpan teks dengan line ending LF di repo, supaya diff tidak penuh perubahan CRLF dari Windows.
+* text=auto eol=lf
+
+# File biner: jangan diubah dan jangan di-diff sebagai teks
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.gif binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.pdf binary
+
+# File hasil generate, disembunyikan dari statistik bahasa dan diff di GitHub
+package-lock.json linguist-generated=true -diff

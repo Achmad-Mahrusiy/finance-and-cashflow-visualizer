@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+/* Tema dikendalikan class .dark di <html> (lihat ThemeToggle + script di layout). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Satu biru sebagai warna merek (mengikuti referensi), sisanya netral.
+   Oranye hanya untuk data pengeluaran di grafik. */
+:root {
+  --canvas: #f2f4f8;
+  --surface: #ffffff;
+  --sunken: #f6f7fa;
+  --line: #e1e5ec;
+  --fg: #111827;
+  --muted: #566070;
+  --brand: #1d4ed8;
+  --brand-ink: #1d4ed8;
+  --brand-soft: #e5edfd;
+  --danger: #b42318;
+  --danger-soft: #fdecea;
+  --success: #067647;
+  --success-soft: #e7f6ee;
+  --warn: #8a4b06;
+  --warn-soft: #fdf3e3;
+  color-scheme: light;
+}
+
+.dark {
+  --canvas: #0a101d;
+  --surface: #121a2b;
+  --sunken: #0e1524;
+  --line: #24304a;
+  --fg: #e8edf6;
+  --muted: #9aa5ba;
+  --brand: #2554c7;
+  --brand-ink: #8fb0ff;
+  --brand-soft: #1a2747;
+  --danger: #ff9b8f;
+  --danger-soft: #3a1717;
+  --success: #6fd6a3;
+  --success-soft: #10291f;
+  --warn: #f5c27a;
+  --warn-soft: #33240f;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-line: var(--line);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-brand: var(--brand);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-soft: var(--brand-soft);
+  --color-on-brand: #ffffff;
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    background: var(--canvas);
+    color: var(--fg);
+  }
+
+  button:not(:disabled),
+  a[href],
+  select:not(:disabled),
+  summary,
+  label[for],
+  input[type="file"],
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  :disabled {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--brand-ink);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@utility num {
+  font-variant-numeric: tabular-nums;
+}
